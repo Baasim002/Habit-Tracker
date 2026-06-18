@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drawing Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="habit-header">
+        <div class="habit-title-section">
+          <h1 class="habit-title">Daily Drawing Sketch</h1>
+          <p class="habit-goal">Goal: Sketch for at least 20 minutes a day</p>
+        </div>
+        
+        <div class="stat-badges">
+          <div class="badge">
+            <span class="badge-label">Completion Rate</span>
+            <span class="badge-value" id="completion-rate-value">0%</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="calendar-section">
+        <ol class="weekday-labels">
+          <li>Mon</li>
+          <li>Tue</li>
+          <li>Wed</li>
+          <li>Thu</li>
+          <li>Fri</li>
+          <li>Sat</li>
+          <li>Sun</li>
+        </ol>
+
+        <ol class="days-grid">
+          <li><input type="checkbox" id="day-1" class="hidden-cb"><label for="day-1" class="day-square" data-tooltip="Day 1">1</label></li>
+          <li><input type="checkbox" id="day-2" class="hidden-cb"><label for="day-2" class="day-square" data-tooltip="Day 2">2</label></li>
+          <li><input type="checkbox" id="day-3" class="hidden-cb"><label for="day-3" class="day-square" data-tooltip="Day 3">3</label></li>
+          <li><input type="checkbox" id="day-4" class="hidden-cb"><label for="day-4" class="day-square" data-tooltip="Day 4">4</label></li>
+          <li><input type="checkbox" id="day-5" class="hidden-cb"><label for="day-5" class="day-square" data-tooltip="Day 5">5</label></li>
+          <li><input type="checkbox" id="day-6" class="hidden-cb"><label for="day-6" class="day-square" data-tooltip="Day 6">6</label></li>
+          <li><input type="checkbox" id="day-7" class="hidden-cb"><label for="day-7" class="day-square" data-tooltip="Day 7">7</label></li>
+          
+          <li><input type="checkbox" id="day-8" class="hidden-cb"><label for="day-8" class="day-square" data-tooltip="Day 8">8</label></li>
+          <li><input type="checkbox" id="day-9" class="hidden-cb"><label for="day-9" class="day-square" data-tooltip="Day 9">9</label></li>
+          <li><input type="checkbox" id="day-10" class="hidden-cb"><label for="day-10" class="day-square" data-tooltip="Day 10">10</label></li>
+          <li><input type="checkbox" id="day-11" class="hidden-cb"><label for="day-11" class="day-square" data-tooltip="Day 11">11</label></li>
+          <li><input type="checkbox" id="day-12" class="hidden-cb"><label for="day-12" class="day-square" data-tooltip="Day 12">12</label></li>
+          <li><input type="checkbox" id="day-13" class="hidden-cb"><label for="day-13" class="day-square" data-tooltip="Day 13">13</label></li>
+          <li><input type="checkbox" id="day-14" class="hidden-cb"><label for="day-14" class="day-square" data-tooltip="Day 14">14</label></li>
+          
+          <li><input type="checkbox" id="day-15" class="hidden-cb"><label for="day-15" class="day-square" data-tooltip="Day 15">15</label></li>
+          <li><input type="checkbox" id="day-16" class="hidden-cb"><label for="day-16" class="day-square" data-tooltip="Day 16">16</label></li>
+          <li><input type="checkbox" id="day-17" class="hidden-cb"><label for="day-17" class="day-square" data-tooltip="Day 17">17</label></li>
+          <li><input type="checkbox" id="day-18" class="hidden-cb"><label for="day-18" class="day-square" data-tooltip="Day 18">18</label></li>
+          <li><input type="checkbox" id="day-19" class="hidden-cb"><label for="day-19" class="day-square" data-tooltip="Day 19">19</label></li>
+          <li><input type="checkbox" id="day-20" class="hidden-cb"><label for="day-20" class="day-square" data-tooltip="Day 20">20</label></li>
+          <li><input type="checkbox" id="day-21" class="hidden-cb"><label for="day-21" class="day-square" data-tooltip="Day 21">21</label></li>
+          
+          <li><input type="checkbox" id="day-22" class="hidden-cb"><label for="day-22" class="day-square" data-tooltip="Day 22">22</label></li>
+          <li><input type="checkbox" id="day-23" class="hidden-cb"><label for="day-23" class="day-square" data-tooltip="Day 23">23</label></li>
+          <li><input type="checkbox" id="day-24" class="hidden-cb"><label for="day-24" class="day-square" data-tooltip="Day 24">24</label></li>
+          <li><input type="checkbox" id="day-25" class="hidden-cb"><label for="day-25" class="day-square" data-tooltip="Day 25">25</label></li>
+          <li><input type="checkbox" id="day-26" class="hidden-cb"><label for="day-26" class="day-square" data-tooltip="Day 26">26</label></li>
+          <li><input type="checkbox" id="day-27" class="hidden-cb"><label for="day-27" class="day-square" data-tooltip="Day 27">27</label></li>
+          <li><input type="checkbox" id="day-28" class="hidden-cb"><label for="day-28" class="day-square" data-tooltip="Day 28">28</label></li>
+          
+          <li><input type="checkbox" id="day-29" class="hidden-cb"><label for="day-29" class="day-square" data-tooltip="Day 29">29</label></li>
+          <li><input type="checkbox" id="day-30" class="hidden-cb"><label for="day-30" class="day-square" data-tooltip="Day 30">30</label></li>
+          <li><input type="checkbox" id="day-31" class="hidden-cb"><label for="day-31" class="day-square" data-tooltip="Day 31">31</label></li>
+        </ol>
+      </section>
+    </main>
+    <script src="/script.js"></script>
+  </body>
+</html>
+

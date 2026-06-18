@@ -1,0 +1,314 @@
+/* ==========================================================================
+   CSS Variables & Reset (Natural Tones Theme)
+   ========================================================================== */
+:root {
+  /* Color Palette */
+  --bg-color: #fdfdfb;
+  --card-bg: #ffffff;
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --border-color: #e9ecef;
+  
+  /* Habit States Colors */
+  --color-completed: #86a789; /* sage green */
+  --color-completed-text: #ffffff;
+  --color-completed-border: #86a789;
+  
+  --color-missed: #fde2e2; /* light pastel red */
+  --color-missed-text: #c0392b;
+  --color-missed-border: #fadbd8;
+
+  --color-default: #f1f3f5; /* upcoming/empty gray */
+  --color-default-text: #636e72;
+
+  /* Layout & Typography */
+  --border-radius-card: 24px;
+  --border-radius-day: 10px;
+  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.05);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Dashboard Layout
+   ========================================================================== */
+.dashboard {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 900px;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+}
+
+/* ==========================================================================
+   Header Component (Sidebar Sidebar Equivalent)
+   ========================================================================== */
+.habit-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+.habit-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.habit-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.habit-goal {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.stat-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.badge {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badge-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.badge-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-completed);
+}
+
+/* ==========================================================================
+   Calendar Grid View
+   ========================================================================== */
+.calendar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+ol {
+  list-style: none;
+}
+
+.weekday-labels,
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.weekday-labels {
+  margin-bottom: 0;
+}
+
+.weekday-labels li {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Interactive Checkbox Hack
+   ========================================================================== */
+.days-grid li {
+  position: relative;
+  display: block;
+}
+
+.hidden-cb {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* Day Block Base Styles (Label) */
+.day-square {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: var(--border-radius-day);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: var(--color-default);
+  color: var(--color-default-text);
+  border: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+/* Hover effect on day blocks */
+.day-square:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+/* ==========================================================================
+   States (Completed, Missed)
+   ========================================================================== */
+/* The Checkbox Hack */
+.hidden-cb:checked + .day-square {
+  background-color: var(--color-completed);
+  color: var(--color-completed-text);
+  border: 1px solid var(--color-completed-border);
+}
+
+/* Missed State overrides default if NOT checked */
+.hidden-cb:not(:checked) + .day-square.missed {
+  background-color: var(--color-missed);
+  color: var(--color-missed-text);
+  border: 1px solid var(--color-missed-border);
+}
+
+/* ==========================================================================
+   Tooltips (Pure CSS)
+   ========================================================================== */
+.day-square::before,
+.day-square::after {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Tooltip text box */
+.day-square::before {
+  content: attr(data-tooltip);
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background-color: var(--text-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tooltip caret (arrow) */
+.day-square::after {
+  content: '';
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  border-width: 6px;
+  border-style: solid;
+  border-color: var(--text-primary) transparent transparent transparent;
+}
+
+/* Show tooltip on hover */
+.day-square:hover::before,
+.day-square:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive specific adjustments */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    padding: 32px;
+    gap: 32px;
+  }
+  
+  .stat-badges {
+    flex-direction: row;
+    gap: 12px;
+  }
+  
+  .badge {
+    flex: 1;
+    padding: 16px;
+  }
+  
+  .weekday-labels,
+  .days-grid {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .stat-badges {
+    flex-direction: column;
+  }
+  
+  .weekday-labels,
+  .days-grid {
+    gap: 4px;
+  }
+  
+  .weekday-labels li {
+    font-size: 0.65rem;
+  }
+  
+  .day-square {
+    font-size: 0.75rem;
+    border-radius: 6px;
+  }
+}
